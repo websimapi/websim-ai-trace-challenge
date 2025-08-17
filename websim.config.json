@@ -1,0 +1,47 @@
+{
+  "database": {
+    "schema": {
+      "drawings": {
+        "id": {
+          "type": "uuid",
+          "description": "The unique identifier for the generated drawing."
+        },
+        "prompt": {
+          "type": "text",
+          "description": "The prompt used to generate the image."
+        },
+        "image_url": {
+          "type": "text",
+          "description": "URL of the AI-generated outline image."
+        },
+        "user_id": {
+          "type": "uuid",
+          "description": "The ID of the user who generated the drawing."
+        }
+      },
+      "traces": {
+        "id": {
+          "type": "uuid",
+          "description": "The unique identifier for a user's trace attempt."
+        },
+        "drawing_id": {
+          "type": "uuid",
+          "description": "Foreign key referencing the 'drawings' table."
+        },
+        "trace_url": {
+          "type": "text",
+          "description": "URL of the user's saved trace drawing."
+        },
+        "score": {
+          "type": "numeric",
+          "description": "The accuracy score of the trace, from 0 to 100."
+        },
+        "user_id": {
+          "type": "uuid",
+          "description": "The ID of the user who submitted the trace."
+        }
+      }
+    }
+  }
+}
+
