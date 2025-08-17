@@ -1,32 +1,38 @@
 import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { createRoot } from "react-dom/client";
-import { useQuery } from "@websim/use-query";
-import { WebsimSocket } from "@websim/websim-socket";
+import { WebsimSocket, useQuery } from "@websim/use-query";
 import confetti from "canvas-confetti";
 const room = new WebsimSocket();
 function Header({ onBack }) {
-  return /* @__PURE__ */ jsxDEV("header", { className: "p-4 bg-gray-800/50 backdrop-blur-sm border-b border-gray-700 flex items-center justify-between", children: [
-    /* @__PURE__ */ jsxDEV("h1", { className: "text-2xl font-bold text-indigo-400", children: "AI Trace Challenge" }, void 0, false, {
+  return /* @__PURE__ */ jsxDEV("header", { className: "p-4 bg-gray-800/50 backdrop-blur-sm border-b border-gray-700 flex items-center justify-between sticky top-0 z-50", children: [
+    /* @__PURE__ */ jsxDEV("h1", { className: "text-2xl font-bold text-indigo-400 tracking-wider", children: [
+      /* @__PURE__ */ jsxDEV("i", { className: "fas fa-pencil-ruler mr-2" }, void 0, false, {
+        fileName: "<stdin>",
+        lineNumber: 14,
+        columnNumber: 17
+      }, this),
+      "AI Trace Challenge"
+    ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 14,
+      lineNumber: 13,
       columnNumber: 13
     }, this),
     onBack && /* @__PURE__ */ jsxDEV("button", { onClick: onBack, className: "btn btn-secondary", children: [
       /* @__PURE__ */ jsxDEV("i", { className: "fas fa-arrow-left mr-2" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 15,
+        lineNumber: 17,
         columnNumber: 79
       }, this),
       " Back to Gallery"
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 15,
+      lineNumber: 17,
       columnNumber: 24
     }, this)
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 13,
+    lineNumber: 12,
     columnNumber: 9
   }, this);
 }
@@ -34,17 +40,17 @@ function Loader({ text = "Loading..." }) {
   return /* @__PURE__ */ jsxDEV("div", { className: "flex flex-col items-center justify-center p-8 text-center", children: [
     /* @__PURE__ */ jsxDEV("i", { className: "fas fa-spinner spinner text-4xl text-indigo-400 mb-4" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 23,
+      lineNumber: 25,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("p", { className: "text-lg", children: text }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 24,
+      lineNumber: 26,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 22,
+    lineNumber: 24,
     columnNumber: 9
   }, this);
 }
@@ -88,20 +94,20 @@ function ImageGenerator({ onImageCreated }) {
   return /* @__PURE__ */ jsxDEV("div", { className: "card p-6 mb-8 max-w-2xl mx-auto", children: [
     /* @__PURE__ */ jsxDEV("h2", { className: "text-xl font-semibold mb-4 text-center", children: "Create a New Tracing Challenge" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 77,
+      lineNumber: 79,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("p", { className: "text-center text-gray-400 mb-4", children: [
       "I can trace ",
       /* @__PURE__ */ jsxDEV("span", { className: "font-bold text-indigo-300", children: prompt || "..." }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 78,
+        lineNumber: 80,
         columnNumber: 71
       }, this),
       ", can you?!"
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 78,
+      lineNumber: 80,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "flex gap-2", children: [
@@ -119,33 +125,33 @@ function ImageGenerator({ onImageCreated }) {
         false,
         {
           fileName: "<stdin>",
-          lineNumber: 80,
+          lineNumber: 82,
           columnNumber: 17
         },
         this
       ),
       /* @__PURE__ */ jsxDEV("button", { onClick: generateImage, disabled: isLoading || !prompt.trim(), className: "btn btn-primary", children: isLoading ? /* @__PURE__ */ jsxDEV("i", { className: "fas fa-spinner spinner" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 89,
+        lineNumber: 91,
         columnNumber: 34
       }, this) : "Generate" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 88,
+        lineNumber: 90,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 79,
+      lineNumber: 81,
       columnNumber: 13
     }, this),
     error && /* @__PURE__ */ jsxDEV("p", { className: "text-red-500 mt-2 text-center", children: error }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 92,
+      lineNumber: 94,
       columnNumber: 23
     }, this)
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 76,
+    lineNumber: 78,
     columnNumber: 9
   }, this);
 }
@@ -161,13 +167,13 @@ function GalleryItem({ drawing }) {
   return /* @__PURE__ */ jsxDEV("div", { className: "card", children: [
     /* @__PURE__ */ jsxDEV("img", { src: drawing.image_url, alt: drawing.prompt, className: "w-full h-auto aspect-square object-cover bg-white" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 109,
+      lineNumber: 111,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "p-4", children: [
       /* @__PURE__ */ jsxDEV("p", { className: "font-semibold truncate", title: drawing.prompt, children: drawing.prompt }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 111,
+        lineNumber: 113,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("p", { className: "text-sm text-gray-400 mb-4", children: [
@@ -175,41 +181,41 @@ function GalleryItem({ drawing }) {
         drawing.username
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 112,
+        lineNumber: 114,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "mb-4", children: [
         /* @__PURE__ */ jsxDEV("h4", { className: "font-bold text-sm mb-1 text-gray-300", children: "Top Tracers:" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 115,
+          lineNumber: 117,
           columnNumber: 21
         }, this),
         loading && /* @__PURE__ */ jsxDEV("div", { className: "text-xs text-gray-500", children: "Loading scores..." }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 116,
+          lineNumber: 118,
           columnNumber: 33
         }, this),
         traces && traces.length > 0 ? /* @__PURE__ */ jsxDEV("ul", { className: "space-y-1", children: traces.map((trace, index) => /* @__PURE__ */ jsxDEV("li", { className: "flex justify-between items-center text-sm", children: [
           /* @__PURE__ */ jsxDEV("span", { className: "flex items-center", children: [
             index === 0 && /* @__PURE__ */ jsxDEV("i", { className: "fas fa-trophy text-yellow-400 mr-2" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 122,
+              lineNumber: 124,
               columnNumber: 57
             }, this),
             index === 1 && /* @__PURE__ */ jsxDEV("i", { className: "fas fa-trophy text-gray-300 mr-2" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 123,
+              lineNumber: 125,
               columnNumber: 57
             }, this),
             index === 2 && /* @__PURE__ */ jsxDEV("i", { className: "fas fa-trophy text-yellow-600 mr-2" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 124,
+              lineNumber: 126,
               columnNumber: 57
             }, this),
             trace.username
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 121,
+            lineNumber: 123,
             columnNumber: 37
           }, this),
           /* @__PURE__ */ jsxDEV("span", { className: "font-bold text-indigo-400", children: [
@@ -217,40 +223,40 @@ function GalleryItem({ drawing }) {
             "%"
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 127,
+            lineNumber: 129,
             columnNumber: 37
           }, this)
         ] }, trace.id, true, {
           fileName: "<stdin>",
-          lineNumber: 120,
+          lineNumber: 122,
           columnNumber: 33
         }, this)) }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 118,
+          lineNumber: 120,
           columnNumber: 25
         }, this) : !loading && /* @__PURE__ */ jsxDEV("p", { className: "text-xs text-gray-500", children: "No traces yet. Be the first!" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 132,
+          lineNumber: 134,
           columnNumber: 36
         }, this)
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 114,
+        lineNumber: 116,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("a", { href: `?drawingId=${drawing.id}`, className: "btn btn-primary w-full", children: "Trace This!" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 136,
+        lineNumber: 138,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 110,
+      lineNumber: 112,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 108,
+    lineNumber: 110,
     columnNumber: 9
   }, this);
 }
@@ -264,26 +270,26 @@ function Gallery() {
   return /* @__PURE__ */ jsxDEV("div", { className: "w-full max-w-7xl mx-auto px-4", children: [
     loading && /* @__PURE__ */ jsxDEV(Loader, { text: "Loading gallery..." }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 154,
+      lineNumber: 156,
       columnNumber: 25
     }, this),
     !loading && (!drawings || drawings.length === 0) && /* @__PURE__ */ jsxDEV("p", { className: "text-center text-gray-400", children: "No drawings yet. Generate one to start!" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 155,
+      lineNumber: 157,
       columnNumber: 66
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6", children: drawings && drawings.map((d) => /* @__PURE__ */ jsxDEV(GalleryItem, { drawing: d }, d.id, false, {
       fileName: "<stdin>",
-      lineNumber: 157,
+      lineNumber: 159,
       columnNumber: 48
     }, this)) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 156,
+      lineNumber: 158,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 153,
+    lineNumber: 155,
     columnNumber: 9
   }, this);
 }
@@ -386,30 +392,30 @@ function Tracer({ drawingId, onBack }) {
   };
   if (loading) return /* @__PURE__ */ jsxDEV("div", { className: "p-8", children: /* @__PURE__ */ jsxDEV(Loader, { text: "Loading drawing..." }, void 0, false, {
     fileName: "<stdin>",
-    lineNumber: 286,
+    lineNumber: 288,
     columnNumber: 46
   }, this) }, void 0, false, {
     fileName: "<stdin>",
-    lineNumber: 286,
+    lineNumber: 288,
     columnNumber: 25
   }, this);
   if (!drawing || drawing.length === 0) return /* @__PURE__ */ jsxDEV("div", { className: "p-8 text-center", children: [
     "Drawing not found. ",
     /* @__PURE__ */ jsxDEV("button", { onClick: onBack, className: "text-indigo-400 underline", children: "Go back" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 287,
+      lineNumber: 289,
       columnNumber: 102
     }, this)
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 287,
+    lineNumber: 289,
     columnNumber: 50
   }, this);
   if (result) {
     return /* @__PURE__ */ jsxDEV("div", { className: "p-8 flex flex-col items-center text-center", children: [
       /* @__PURE__ */ jsxDEV("h2", { className: "text-3xl font-bold mb-4", children: "Challenge Complete!" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 292,
+        lineNumber: 294,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("p", { className: "text-5xl font-bold text-indigo-400 mb-2", children: [
@@ -417,67 +423,67 @@ function Tracer({ drawingId, onBack }) {
         "%"
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 293,
+        lineNumber: 295,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("p", { className: "text-xl text-gray-300 mb-6", children: "Accuracy Score" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 294,
+        lineNumber: 296,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "flex gap-4 mb-8", children: [
         /* @__PURE__ */ jsxDEV("div", { className: "text-center", children: [
           /* @__PURE__ */ jsxDEV("img", { src: drawing[0].image_url, className: "w-64 h-64 object-cover rounded-lg border-2 border-gray-600 bg-white", alt: "Original" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 297,
+            lineNumber: 299,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV("p", { className: "mt-2 font-semibold", children: "Original" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 298,
+            lineNumber: 300,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 296,
+          lineNumber: 298,
           columnNumber: 22
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "text-center", children: [
           /* @__PURE__ */ jsxDEV("img", { src: result.traceUrl, className: "w-64 h-64 object-cover rounded-lg border-2 border-gray-600 bg-gray-800", alt: "Your Trace" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 301,
+            lineNumber: 303,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV("p", { className: "mt-2 font-semibold", children: "Your Trace" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 302,
+            lineNumber: 304,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 300,
+          lineNumber: 302,
           columnNumber: 21
         }, this)
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 295,
+        lineNumber: 297,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("button", { onClick: onBack, className: "btn btn-primary", children: "Back to Gallery" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 305,
+        lineNumber: 307,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 291,
+      lineNumber: 293,
       columnNumber: 13
     }, this);
   }
   return /* @__PURE__ */ jsxDEV("div", { className: "flex flex-col items-center p-4 md:p-8", children: [
     /* @__PURE__ */ jsxDEV("h2", { className: "text-2xl font-bold mb-2", children: "Trace This!" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 312,
+      lineNumber: 314,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("p", { className: "text-gray-400 mb-4 max-w-lg text-center", children: [
@@ -486,13 +492,13 @@ function Tracer({ drawingId, onBack }) {
       '"'
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 313,
+      lineNumber: 315,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "tracer-canvas-container shadow-2xl rounded-lg overflow-hidden border-2 border-indigo-500", children: [
       /* @__PURE__ */ jsxDEV("canvas", { ref: originalCanvasRef, width: "512", height: "512", className: "original-image-canvas bg-white" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 315,
+        lineNumber: 317,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV(
@@ -514,64 +520,64 @@ function Tracer({ drawingId, onBack }) {
         false,
         {
           fileName: "<stdin>",
-          lineNumber: 316,
+          lineNumber: 318,
           columnNumber: 17
         },
         this
       )
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 314,
+      lineNumber: 316,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "mt-4 flex gap-4", children: [
       /* @__PURE__ */ jsxDEV("button", { onClick: clearCanvas, className: "btn btn-secondary", disabled: isSubmitting, children: [
         /* @__PURE__ */ jsxDEV("i", { className: "fas fa-eraser mr-2" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 331,
+          lineNumber: 333,
           columnNumber: 101
         }, this),
         " Clear"
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 331,
+        lineNumber: 333,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("button", { onClick: handleSubmit, className: "btn btn-primary", disabled: isSubmitting, children: isSubmitting ? /* @__PURE__ */ jsxDEV(Fragment, { children: [
         /* @__PURE__ */ jsxDEV("i", { className: "fas fa-spinner spinner mr-2" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 333,
+          lineNumber: 335,
           columnNumber: 39
         }, this),
         " Submitting..."
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 333,
+        lineNumber: 335,
         columnNumber: 37
       }, this) : /* @__PURE__ */ jsxDEV(Fragment, { children: [
         /* @__PURE__ */ jsxDEV("i", { className: "fas fa-check mr-2" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 333,
+          lineNumber: 335,
           columnNumber: 108
         }, this),
         " Finish & Score"
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 333,
+        lineNumber: 335,
         columnNumber: 106
       }, this) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 332,
+        lineNumber: 334,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 330,
+      lineNumber: 332,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 311,
+    lineNumber: 313,
     columnNumber: 9
   }, this);
 }
@@ -599,42 +605,42 @@ function App() {
   return /* @__PURE__ */ jsxDEV("div", { className: "min-h-screen flex flex-col", children: [
     /* @__PURE__ */ jsxDEV(Header, { onBack: currentDrawingId ? navigateToGallery : null }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 367,
+      lineNumber: 369,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("main", { className: "flex-grow py-8", children: currentDrawingId ? /* @__PURE__ */ jsxDEV(Tracer, { drawingId: currentDrawingId, onBack: navigateToGallery }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 370,
+      lineNumber: 372,
       columnNumber: 21
     }, this) : /* @__PURE__ */ jsxDEV(Fragment, { children: [
       /* @__PURE__ */ jsxDEV(ImageGenerator, { onImageCreated: navigateToDrawing }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 373,
+        lineNumber: 375,
         columnNumber: 25
       }, this),
       /* @__PURE__ */ jsxDEV(Gallery, {}, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 374,
+        lineNumber: 376,
         columnNumber: 25
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 372,
+      lineNumber: 374,
       columnNumber: 21
     }, this) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 368,
+      lineNumber: 370,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 366,
+    lineNumber: 368,
     columnNumber: 9
   }, this);
 }
 const root = createRoot(document.getElementById("root"));
 root.render(/* @__PURE__ */ jsxDEV(App, {}, void 0, false, {
   fileName: "<stdin>",
-  lineNumber: 383,
+  lineNumber: 385,
   columnNumber: 13
 }));
